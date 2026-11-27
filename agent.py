@@ -1,7 +1,13 @@
 # DO NOT CHANGE THE NAME OF THIS FILE
+import operator
 import os
 from pathlib import Path
+from typing import Annotated, TypedDict
 
+
+from dotenv import load_dotenv
+from langchain_ollama import ChatOllama
+from langgraph.graph import END, START, StateGraph
 
 # THE FOLLOWING TWO LINES SHOULD NOT BE CHANGED.
 # All generated files by your agent should be stored in a folder given by this
@@ -10,6 +16,31 @@ from pathlib import Path
 # SESSION_ID to select conversation memory.
 STORAGE_DIR = Path(os.environ.get("AGENT_STORAGE_DIR", "./agent_data")).resolve()
 SESSION_ID = os.environ.get("AGENT_SESSION_ID", "default")
+
+load_dotenv()
+
+base_url = os.environ["OLLAMA_BASE_URL"]
+api_key = os.environ["OLLAMA_API_KEY"]
+model = os.environ["OLLAMA_MODEL"]
+
+llm = ChatOllama(model=model, base_url=base_url,
+client_kwargs={"headers": {"Authorization":
+f"Bearer {api_key}"}}
+)
+
+class State(TypedDict):
+    msgs: Annotated[list[str], operator.add]
+
+def msgHistoryNode(state: State):
+    response = llm.invoke(state["msgs"][-1])
+    return {"msgs": [response.content]}
+
+builder = StateGraph(State)
+builder.add_node("msgHistoryNode", msgHistoryNode)
+builder.add_edge(START, "msgHistoryNode")
+builder.add_edge("msgHistoryNode", END)
+
+graph = builder.compile()
 
 
 def answer(prompt: str) -> str:
@@ -25,7 +56,12 @@ def answer(prompt: str) -> str:
     apparently successful answer. Printing diagnostic logs is allowed.
     """
 
-    # YOUR IMPLEMENTATION STARTS HERE.
+    if not isinstance(prompt, str):
+        raise ValueError("Prompt cannot be empty")
+
+    result = graph.invoke({"msgs": [prompt]})
+    return result["msgs"][-1].strip()
+
 
     return "MOCK ANSWER: replace this response with your agent's answer."
 
@@ -97,3 +133,19 @@ def ingest(folder: str) -> int:
     #    return len(documents)
     
     raise NotImplementedError("Add document processing, chunking, embeddings, and index storage.")
+
+def main():
+
+    print("LLM-based chatbot")
+    print("'exit' to exit the chatbot")
+
+    while True:
+        user_input = input("User:")
+        if(user_input == 'exit'):
+            break
+        response = answer(user_input)
+        print(f"Chatbot: " + response + "\n")
+
+
+if __name__ == "__main__":
+    main()

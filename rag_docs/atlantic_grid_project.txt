@@ -1,0 +1,37 @@
+ATLANTIC GRID INITIATIVE — INTERNAL PROJECT DOSSIER (2026)
+
+1. OVERVIEW & LEADERSHIP
+Project Name: Atlantic Grid (Code: AGI-2026)
+Host Organization: Lusitania Maritime Labs (Lisbon, Portugal)
+Project Director: Dr. Leonor Vasconcelos
+Lead Systems Architect: Diogo Ferreira
+Operations Coordinator: Mafalda Tavares
+Start Date: March 14, 2026
+Target Completion Date: November 30, 2027
+
+2. PURPOSE & ARCHITECTURE
+Atlantic Grid is an autonomous offshore buoy network deployed along the Portuguese coast between Nazaré and Sagres. Each buoy monitors wave height, salinity, surface temperature, and subsea acoustic traffic in real time.
+- Fleet Size: 18 solar-assisted telemetry buoys (Model: Seabird-MK4).
+- Communication Protocol: LoRaWAN for coastal relay nodes within 15 km of shore, switching automatically to Iridium satellite bursts for deep-water units.
+- Onboard Compute: Dual-redundant ARM Cortex-M85 microcontrollers running a custom Rust firmware stack (v2.4.1).
+- Storage & Backend: Telemetry packets are ingested every 90 seconds into a PostgreSQL + TimescaleDB cluster hosted in Lisbon.
+
+3. BUDGET & FUNDING ALLOCATION
+Total Approved Grant: 640,000 EUR
+Funding Split:
+- Hardware & Hull Fabrication: 295,000 EUR (46.1%)
+- Satellite & Relay Bandwidth: 110,000 EUR (17.2%)
+- Engineering & Field Crew Salaries: 185,000 EUR (28.9%)
+- Contingency & Maritime Insurance: 50,000 EUR (7.8%)
+Financial Auditor: Gonçalo Nunes (external audit scheduled quarterly).
+
+4. DEPLOYMENT SCHEDULE & MILESTONES
+- Phase 1 (Completed May 2026): Dry-dock pressure testing and firmware validation in Alcântara.
+- Phase 2 (Completed September 2026): Deployment of the first 6 buoys off the coast of Peniche and Cascais.
+- Phase 3 (Scheduled February 2027): Deployment of 8 deep-water buoys along the Alentejo coastline.
+- Phase 4 (Scheduled July 2027): Final 4 buoys deployed near Cape St. Vincent (Sagres) and full network handoff.
+
+5. OPERATIONAL & SECURITY POLICIES
+- Maintenance Window: Routine battery and sensor calibration occurs every 120 days using the research vessel RV Tejo Explorer.
+- Emergency Escalation: If a buoy drifts more than 400 meters from its GPS anchor coordinates, an automated high-priority alert is dispatched to Mafalda Tavares and the Portuguese Maritime Authority within 3 minutes.
+- Data Access Policy: Raw acoustic recordings are restricted to cleared researchers for 6 months before being anonymized and published under a CC-BY-4.0 license.

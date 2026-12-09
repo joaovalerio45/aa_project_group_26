@@ -1,5 +1,9 @@
-langchain_core
-langchain_ollama
-langgraph
 python-dotenv
+langchain-core
+langchain-ollama
 langchain-tavily
+langchain-text-splitters
+langchain-chroma
+chromadb
+langgraph
+langgraph-checkpoint-sqlite
